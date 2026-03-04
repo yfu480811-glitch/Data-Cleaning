@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-data-cleaner"
+version = "0.1.0"
+description = "Scaffold for an LLM dataset cleaning pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pyyaml>=6.0",
+  "datasets>=2.20.0",
+  "rapidfuzz>=3.9.0",
+  "datasketch>=1.6.5",
+  "matplotlib>=3.8.0",
+]
+
+[project.scripts]
+llm-data-cleaner = "llm_data_cleaner.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

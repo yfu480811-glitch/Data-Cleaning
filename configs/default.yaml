@@ -1,0 +1,44 @@
+dataset_name: "HuggingFaceH4/ultrachat_200k"
+split: "train"
+
+field_mapping:
+  instruction: "prompt"
+  input: "input"
+  output: "response"
+
+thresholds:
+  min_length: 8
+  max_length: 4096
+  language_confidence: 0.8
+
+basic_filter:
+  min_prompt_chars: 3
+  min_response_chars: 3
+  min_cjk_ratio: 0.05
+  max_punct_ratio: 0.7
+  max_repeat_char_score: 0.35
+  bad_short_answer_max_chars: 8
+  bad_short_answers:
+    - "不知道"
+    - "无"
+    - "暂无"
+    - "ok"
+    - "好的"
+
+dedup:
+  threshold: 0.9
+  num_perm: 128
+  shingle_size: 5
+
+quality_threshold: 0.55
+
+output:
+  normalized_path: "outputs/normalized.jsonl"
+  clean_path: "outputs/cleaned.jsonl"
+  clean_export_dir: "outputs/clean"
+  stats_summary_path: "outputs/stats/summary.json"
+  plots_dir: "outputs/stats/plots"
+  sample_size: 50
+  report_path: "outputs/report.json"
+
+max_samples: 10000
